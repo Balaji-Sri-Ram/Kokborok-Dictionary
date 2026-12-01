@@ -85,7 +85,7 @@
   },
   {
     "english": "abacus",
-    "kokborok": "lekhama phrem, lekhama kol, lekhama manwi.",
+    "kokborok": "phrem, lekhama phrem, lekhama kol, lekhama manwi.",
     "pos": "n.",
     "pronunciation": "ebakas"
   },
@@ -62476,6 +62476,12 @@
     "kokborok": "Talbung.",
     "pos": "n.",
     "pronunciation": "tuyelb manth oph Tipra Era"
+  },
+  {
+    "english": "Twenty",
+    "pronunciation": "Twenty",
+    "pos": "Number",
+    "kokborok": "Nwichi, Nwipe, chi kainwi"
   },
   {
     "english": "twice",
