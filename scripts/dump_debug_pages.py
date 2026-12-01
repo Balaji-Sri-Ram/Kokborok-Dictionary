@@ -1,4 +1,3 @@
-
 import pdfplumber
 
 def dump_debug():
