@@ -19,7 +19,7 @@ export const InputArea: React.FC<InputAreaProps> = ({
   toggleListening
 }) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const { t } = useLanguage();
+  const { t, selectedLanguage } = useLanguage();
 
   useEffect(() => {
     if (textareaRef.current) {
@@ -36,7 +36,7 @@ export const InputArea: React.FC<InputAreaProps> = ({
             ref={textareaRef}
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder={`${t('Enter Kokborok text here')} (e.g., 'Khaini bwkha')...`}
+            placeholder={`${t('Enter')} ${t(selectedLanguage)} ${t('text here')}...`}
             className="w-full p-6 text-lg text-slate-800 dark:text-zinc-100 placeholder-slate-400 dark:placeholder-zinc-600 bg-transparent border-none outline-none focus:ring-0 resize-none min-h-[120px]"
             spellCheck={false}
           />

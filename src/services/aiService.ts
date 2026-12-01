@@ -2,18 +2,20 @@ import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
 
-export const analyzeWithAI = async (text: string, model: string): Promise<string> => {
+export const analyzeWithAI = async (text: string, model: string, language: string = 'Kokborok'): Promise<string> => {
     try {
+        const langName = language || 'Kokborok';
         const prompt = `
-      You are an expert linguist and translator specializing in the Kokborok language (Tripuri).
+      You are an expert linguist and translator specializing in the ${langName} language.
 
-      Your task is to provide a detailed analysis of the following Kokborok input: "${text}"
+      Your task is to provide a detailed linguistic and contextual analysis of the following ${langName} input: "${text}"
 
-      Please utilize your wide range of knowledge sources (including linguistic databases, cultural context, and general knowledge similar to Wikipedia) to explain the input.
+      Please utilize your wide range of knowledge sources (including linguistic databases, cultural context, and general knowledge) to explain the input accurately in the context of ${langName}.
 
       For the input, please provide:
-      1. **Meaning**: The detailed English meaning or definition.
-      2. **Example Usage**: Provide sentence examples or passage usage to demonstrate how the word/phrase is used in context.
+      1. **Meaning**: The detailed English meaning or definition in the context of ${langName}.
+      2. **Grammar & Structure**: Explain the part of speech, root word/etymology (if applicable), and any relevant grammatical nuances in ${langName}.
+      3. **Example Usage**: Provide sentence examples or passage usage in ${langName} along with English translations to demonstrate how the word/phrase is used in context.
 
       Return the response in a clear, formatted Markdown style.
     `;

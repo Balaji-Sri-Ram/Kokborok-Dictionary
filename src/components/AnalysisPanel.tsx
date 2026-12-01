@@ -23,7 +23,7 @@ export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
   selectedModel,
   onModelChange
 }) => {
-  const { t } = useLanguage();
+  const { t, selectedLanguage } = useLanguage();
   return (
     <div className="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-zinc-950 dark:to-violet-950/30 rounded-2xl border border-indigo-100 dark:border-violet-900/50 p-6 mt-6">
       <div className="flex items-center justify-between mb-4">
@@ -86,7 +86,7 @@ export const AnalysisPanel: React.FC<AnalysisPanelProps> = ({
 
       {status === AnalysisStatus.IDLE && (
         <p className="text-slate-500 dark:text-zinc-500 text-sm italic">
-          {t('Click "Analyze Phrase" to get deep insights, grammatical structure, and cultural context for your')} {t('Kokborok')} {t('text')}.
+          {t('Click "Analyze Phrase" to get deep insights, grammatical structure, and cultural context for your')} {t(selectedLanguage)} {t('text')}.
         </p>
       )}
     </div>

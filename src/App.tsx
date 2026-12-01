@@ -126,7 +126,7 @@ const App: React.FC = () => {
     setAnalysisStatus(AnalysisStatus.LOADING);
     setAnalysisError('');
     try {
-      const result = await analyzeWithAI(inputText, selectedModel);
+      const result = await analyzeWithAI(inputText, selectedModel, selectedLanguage);
       setAnalysisContent(result);
       setAnalysisStatus(AnalysisStatus.SUCCESS);
     } catch (error: any) {

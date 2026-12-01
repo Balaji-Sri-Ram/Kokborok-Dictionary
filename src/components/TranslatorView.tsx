@@ -100,7 +100,7 @@ export const TranslatorView: React.FC = () => {
         </button>
 
         <div className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-500 ${mode === 'kb-to-en' ? 'bg-indigo-600 text-white shadow-lg' : 'bg-slate-100 dark:bg-zinc-800 text-slate-500'}`}>
-          {t('Kokborok')}
+          {t(selectedLanguage)}
         </div>
       </div>
 
@@ -108,13 +108,13 @@ export const TranslatorView: React.FC = () => {
         {/* Input Panel */}
         <div className="relative group">
           <div className={`absolute -top-3 left-4 px-2 py-0.5 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-md text-[10px] font-bold text-indigo-600 dark:text-violet-400 uppercase tracking-widest z-10 transition-transform duration-500 ${isSwapping ? 'scale-0' : 'scale-100'}`}>
-            {mode === 'en-to-kb' ? t('From: English') : `${t('From')}: ${t('Kokborok')}`}
+            {mode === 'en-to-kb' ? t('From: English') : `${t('From')}: ${t(selectedLanguage)}`}
           </div>
           <div className="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm transition-all duration-300 focus-within:ring-2 focus-within:ring-indigo-500/20 focus-within:border-indigo-500 dark:focus-within:border-violet-500">
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder={mode === 'en-to-kb' ? t('Enter English text...') : `${t('Enter')} ${t('Kokborok')} ${t('text')}...`}
+              placeholder={mode === 'en-to-kb' ? t('Enter English text...') : `${t('Enter')} ${t(selectedLanguage)} ${t('text')}...`}
               className="w-full h-48 md:h-64 p-6 bg-transparent resize-none focus:outline-none text-slate-700 dark:text-zinc-200 text-lg leading-relaxed"
             />
             <div className="absolute bottom-4 right-4 flex items-center gap-2">
@@ -134,7 +134,7 @@ export const TranslatorView: React.FC = () => {
         {/* Output Panel */}
         <div className="relative group">
           <div className={`absolute -top-3 left-4 px-2 py-0.5 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-md text-[10px] font-bold text-indigo-600 dark:text-violet-400 uppercase tracking-widest z-10 transition-transform duration-500 ${isSwapping ? 'scale-0' : 'scale-100'}`}>
-            {mode === 'en-to-kb' ? `${t('To')}: ${t('Kokborok')}` : t('To: English')}
+            {mode === 'en-to-kb' ? `${t('To')}: ${t(selectedLanguage)}` : t('To: English')}
           </div>
           <div className="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-950/50 backdrop-blur-sm shadow-sm min-h-[12rem] md:min-h-[16rem] transition-all duration-300">
             <div className="p-6 text-lg leading-relaxed text-slate-800 dark:text-zinc-100 whitespace-pre-wrap">
@@ -186,7 +186,7 @@ export const TranslatorView: React.FC = () => {
       <div className="flex justify-center">
         <div className="inline-flex items-center gap-3 px-4 py-2 bg-indigo-50 dark:bg-violet-950/30 text-indigo-700 dark:text-violet-300 rounded-full text-xs font-medium border border-indigo-100 dark:border-violet-800/50 shadow-sm">
           <Languages size={14} />
-          {t('Universal Translator')}: English / {t('Kokborok')} {t('Parallel Engine')}
+          {t('Universal Translator')}: English / {t(selectedLanguage)} {t('Parallel Engine')}
         </div>
       </div>
     </div>

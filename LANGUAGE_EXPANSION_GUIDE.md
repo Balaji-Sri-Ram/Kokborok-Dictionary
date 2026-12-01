@@ -27,40 +27,24 @@ python scripts/ingest_language.py
 
 ---
 
-## Step 3: Required Code Changes
-After the script finishes, you need to tell the Website that a new language is available.
-
-### 1. Update [LanguageContext.tsx](./context/LanguageContext.tsx)
-Add your new language to the `Language` type:
-
-```typescript
-// Line 3: Add your language to the list
-export type Language = 
-  | 'Kokborok' 
-  | 'Uchoi' 
-  | 'YourNewLanguage'; // <--- Add here
-```
-
-### 2. Update [LanguageSelector.tsx](./components/LanguageSelector.tsx)
-Add the language to the `LANGUAGES` array so it appears in the dropdown menu:
-
-```typescript
-const LANGUAGES = [
-  'Kokborok',
-  'Uchoi',
-  'YourNewLanguage' // <--- Add here
-];
-```
+## Step 3: Zero-Code Dynamic Discovery
+The application now automatically loads all ingested languages dynamically from `public/data/languages.json`!
+- The ingestor script automatically creates `public/data/<language>.json`.
+- The ingestor script automatically registers your new language in `public/data/languages.json`.
+- **No manual code edits are needed** to see the language in the dropdown menu or use it in the translator!
 
 ---
 
 ## Step 4: Verification
-1. Run `npm run dev` to start the website.
-2. Click the Language Selector (Globe icon) and select your new language.
-3. Try searching for a word in the dictionary — the results will now be pulled from the new language field in `dictionary.json`.
+1. Run `npm run dev` to start the website (or simply refresh the page if it's already running).
+2. Click the Language Selector (Globe icon in the header) and choose your newly added language from the list.
+3. Try translating words to and from your new language — the dictionary will seamlessly query your new dataset!
 
 > [!TIP]
-> **Maximum Accuracy**: The `ingest_language.py` script uses your Gemini API key (from `.env.local`) to process the text. This is much more accurate than traditional code because the AI understands the linguistic context of the dictionary entries.
+> **Resuming Ingestion**: If a long PDF ingestion is stopped, simply re-run `python scripts/ingest_language.py`. It reads `scripts/ingest_progress.json` and resumes from the exact page where it left off.
 
-> [!CAUTION]
-> **API Limits**: If your PDF is very large (hundreds of pages), the script might reach the AI token limit. It is best to process a few pages at a time or contact me to upgrade the script for "Batch Processing."
+> [!NOTE]
+> **Engine Differences**:
+> - **1. Local Heuristic**: Very fast, runs locally with regex. Best for standard digital text PDFs with uniform line formatting (`Word [Pronunciation], POS - Translation`).
+> - **2. Gemini API Engine**: Uses Gemini AI. Ideal for PDFs with non-standard font encodings, complex dictionary layouts, or symbol-encoded scripts.
+
