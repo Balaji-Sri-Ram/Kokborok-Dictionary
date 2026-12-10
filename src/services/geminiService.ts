@@ -1,10 +1,13 @@
 
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
 export const analyzeWithGemini = async (text: string): Promise<string> => {
   try {
+    const apiKey = process.env.API_KEY;
+    if (!apiKey) {
+      throw new Error("Gemini API key is missing.");
+    }
+    const ai = new GoogleGenAI({ apiKey });
     const model = 'gemini-3-pro-preview';
     const prompt = `
       You are an expert NLP system acting as the digital interface for Binoy Debbarma's "English-Kokborok-Bengali Dictionary".

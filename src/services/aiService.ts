@@ -1,7 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
-
 export const analyzeWithAI = async (text: string, model: string, language: string = 'Kokborok'): Promise<string> => {
     try {
         const langName = language || 'Kokborok';
@@ -21,10 +19,12 @@ export const analyzeWithAI = async (text: string, model: string, language: strin
     `;
 
         if (model.includes('gemini')) {
-            if (!import.meta.env.VITE_GEMINI_API_KEY) {
+            const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+            if (!apiKey) {
                 throw new Error("Gemini API key is missing. Please add VITE_GEMINI_API_KEY to your .env.local file.");
             }
 
+            const ai = new GoogleGenAI({ apiKey });
             const response = await ai.models.generateContent({
                 model: model,
                 contents: prompt,
